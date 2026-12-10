@@ -1,1 +1,47 @@
-IyBQaW50YWxlIOKAlCBMaXZyb3MgZGUgY29sb3JpciBjb20gSUEKCk8gUGludGFsZSBnZXJhIGxpdnJvcyBkZSBjb2xvcmlyIGNvbXBsZXRvcyBhIHBhcnRpciBkZSB1bWEgZGVzY3Jpw6fDo286IHJvdGVpcm8sIGVsZW5jbyBkZSBwZXJzb25hZ2VucyBjb25zaXN0ZW50ZSwgaWx1c3RyYcOnw7VlcyBlbSB0cmHDp28gbGltcG8gZSB2ZXJzw6NvIGNvbG9yaWRhIGRlIHJlZmVyw6puY2lhLiBGb3JtYXRvcyAqKkE0KiosICoqQTUqKiBlICoqS0RQIDgsNSDDlyAxMSoqIChBbWF6b24pLgoKPiBFc3RlIHJlcG9zaXTDs3JpbyByZcO6bmUgdHVkbyBkbyBwcm9kdXRvOiBhIHDDoWdpbmEvZXN0w7pkaW8gKGZyb250LWVuZCksIG8gbW90b3IgKFN1cGFiYXNlIEVkZ2UgRnVuY3Rpb25zKSBlIGEgZG9jdW1lbnRhw6fDo28uIE8gUGludGFsZSBzYWl1IGRvIENoYXRHUFQgU2l0ZXMgZW0gMjAyNi0xMi0xMCDigJQgYSBjYXNhIGRlbGUgYWdvcmEgw6kgR2l0SHViICsgU3VwYWJhc2UuCgojIyBDb21vIGZ1bmNpb25hCgotICoqRnJvbnQtZW5kKio6IGBpbmRleC5odG1sYCAocMOhZ2luYSBww7pibGljYSArIGVzdMO6ZGlvIGVtIHVtIGFycXVpdm8gc8OzKSwgcHVibGljYWRvIHBlbG8gR2l0SHViIFBhZ2VzLgotICoqQmFja2VuZCoqOiBwcm9qZXRvIFN1cGFiYXNlIGBpc2VnYnRkcHhzdXV3dHN5ZWFhd2AgKHNhLWVhc3QtMSkKICAtIEVkZ2UgRnVuY3Rpb24gYHBpbnRhbGVgIOKAlCBvIG1vdG9yOiBhdXRlbnRpY2HDp8OjbywgY3LDqWRpdG9zLCBnZXJhw6fDo28gY29tIElBIChPcGVuQUkpLCBLaXdpZnkuCiAgLSBFZGdlIEZ1bmN0aW9uIGBwaW50YWxlLXNhbmRib3hgIOKAlCBnw6ptZWEgZGUgdGVzdGVzIChRQSwgTWVyY2FkbyBQYWdvIGRlIGhvbW9sb2dhw6fDo28pLgogIC0gQmFuY28gUG9zdGdyZXM6IGBib29rc2AsIGBhY2NvdW50c2AsIGBjcmVkaXRfZXZlbnRzYCAobGl2cm8tY2FpeGEgZGUgY3LDqWRpdG9zKSwgYGtpd2lmeV9jaGVja291dHNgLCBga2l3aWZ5X3NhbGVzYCwgYHN1YnNjcmlwdGlvbnNgLCBgc3Vic2NyaXB0aW9uX3BheW1lbnRzYC4KICAtIFN0b3JhZ2UgcHJpdmFkbyBgcGludGFsZS1pbWFnZXNgICh1bWEgcGFzdGEgcG9yIHVzdcOhcmlvL2xpdnJvKS4KLSAqKlBhZ2FtZW50b3MqKjogS2l3aWZ5ICh3ZWJob29rIGNyZWRpdGEgYXV0b21hdGljYW1lbnRlKS4gT2ZlcnRhcyBhdGl2YXM6CiAgLSBgbGl2cm8tYTRgIOKAlCBMaXZybyBBNCBhdnVsc286ICoqUiQgMTksOTAgPSA1MCBjcsOpZGl0b3MqKiAocGFnYW1lbnRvIMO6bmljbykKICAtIGBlZGl0b3Ita2RwYCDigJQgRWRpdG9yIEtEUDogKipSJCA0OSw5MC9tw6pzID0gMTQwIGNyw6lkaXRvcyoqIChyZWNvcnJlbnRlKQoKIyMgQ3VzdG9zIGRlIGdlcmHDp8OjbyAoY3LDqWRpdG9zKQoKfCBFdGFwYSB8IEHDp8OjbyB8IEN1c3RvIHwKfC0tLXwtLS18LS0tfAp8IFJvdGVpcm8gZG8gbGl2cm8gfCBgZ2VuZXJhdGVgIHwgMSB8CnwgSWx1c3RyYcOnw6NvIChjYXBhIG91IHDDoWdpbmEpIHwgYGlsbHVzdHJhdGVgIHwgNSB8CnwgUmV2aXPDo28gZGUgdGV4dG8gZGUgcMOhZ2luYSB8IGByZXZpc2VgIHwgMSB8CnwgQWp1ZGFudGUgZGUgaWRlaWFzIHwgYGFzc2lzdF9wcm9tcHRgIHwgMSB8CnwgUmV2aXPDo28gdmlzdWFsIHwgYHZpc3VhbF9yZXZpZXdgIHwgMCBxdWFuZG8gYSBpbHVzdHJhw6fDo28gasOhIGZvaSByZXZpc2FkYSBuYSBnZXJhw6fDo28gfAoKVGlwb3MgZGUgbGl2cm86IGBjb2xvcmlyYCwgYGxlci1jb2xvcmlyYCwgYGhpc3TDs3JpYWAsIGBlZHVjYXRpdm9gLCBgYsOtYmxpY29gLiBQw6FnaW5hcyBwb3IgbGl2cm86IDTigJMyMCAoKyBjYXBhKS4KCk8gY29udHJhdG8gY29tcGxldG8gZGEgQVBJIGVzdMOhIGVtIFtgZG9jcy9jb250cmF0by1hcGkubWRgXShkb2NzL2NvbnRyYXRvLWFwaS5tZCkuCgojIyBMaXZybyBkZSB0ZXN0ZQoKQSBjYXBhIGRvIHByaW1laXJvIGxpdnJvIGdlcmFkbyBkZSBwb250YSBhIHBvbnRhIG5lc3RhIGNhc2Egbm92YSAoMjAyNi0xMi0xMCkgZXN0w6EgZW0gYGxpdnJvLXRlc3RlL2A6ICoq4oCcQmVudG8sIG8gQ2FjaG9ycmluaG8gQm9tYmVpcm/igJ0qKiDigJQgY2FwYSBjb2xvcmlkYSArIDQgcMOhZ2luYXMgZGUgY29sb3JpciwgcGVyc29uYWdlbSBjb25zaXN0ZW50ZSwgcmV2aXPDo28gdmlzdWFsIGF1dG9tw6F0aWNhIGFwcm92YWRhLiBBcyBww6FnaW5hcyBmaWNhbSBubyBidWNrZXQgYHBpbnRhbGUtaW1hZ2VzYCBkbyBTdXBhYmFzZSwgbmEgY29udGEgZGUgdGVzdGUuCgojIyBQdWJsaWNhw6fDo28KCi0gKipGcm9udC1lbmQqKjogR2l0SHViIFBhZ2VzIGEgcGFydGlyIGRhIGJyYW5jaCBgbWFpbmAgKHJhaXopLiBFbmRlcmXDp286IGh0dHBzOi8vbWV1c2pvZ29zb25saW5lMjAwOS1hcnQuZ2l0aHViLmlvL3BpbnRhbGUvCi0gKipGdW7Dp8OjbyoqOiBvIGBpbmRleC50c2AgZGEgZnVuw6fDo28gYHBpbnRhbGVgIGFjZWl0YSBhcGVuYXMgYSBvcmlnZW0gZG8gR2l0SHViIFBhZ2VzIChgc2l0ZU9yaWdpbmApLiBBbyB0cm9jYXIgbyBlbmRlcmXDp28gZG8gZnJvbnQsIGF0dWFsaXplIGBzaXRlT3JpZ2luYCBlIGZhw6dhIG8gZGVwbG95IGRhIGZ1bsOnw6NvIG5vIHBhaW5lbCBkbyBTdXBhYmFzZSAoRWRnZSBGdW5jdGlvbnMg4oaSIHBpbnRhbGUg4oaSIERlcGxveSkuCi0gKipTZWdyZWRvcyoqIChwYWluZWwgZG8gU3VwYWJhc2UsIG51bmNhIG5lc3RlIHJlcG8pOiBgT1BFTkFJX0FQSV9LRVlgLCB0b2tlbnMgZSBJRHMgZGUgcHJvZHV0byBkYSBLaXdpZnkgKGBQSU5UQUxFX0tJV0lGWV8qYCksIGBBRE1JTl9VU0VSX0lEYC4KCiMjIFJlZ3JhcyBkbyBwcm9kdXRvCgotIENyw6lkaXRvcyBuw6NvIGV4cGlyYW07IHRvZGEgbW92aW1lbnRhw6fDo28gZmljYSByZWdpc3RyYWRhIGVtIGBjcmVkaXRfZXZlbnRzYC4KLSBOYWRhIGRlIHBlcnNvbmFnZW5zIHByb3RlZ2lkb3Mgbm9zIGxpdnJvcyDDoCB2ZW5kYSAoYSBBbWF6b24gZGVycnViYSkg4oCUIHPDsyBlbSB0ZXN0ZXMgaW50ZXJub3MuCi0gQW8gcHVibGljYXIgbm8gS0RQOiBkZWNsYXJhciBvIHVzbyBkZSBJQSwgUERGIGNvbSBzYW5ncmlhIDgsNjI1IMOXIDExLDI1IiwgMzAwIERQSSwgbcOtbmltbyBkZSAyNCBww6FnaW5hcy4K
+# Pintale — Livros de colorir com IA
+
+O Pintale gera livros de colorir completos a partir de uma descrição: roteiro, elenco de personagens consistente, ilustrações em traço limpo e versão colorida de referência. Formatos **A4**, **A5** e **KDP 8,5 × 11** (Amazon).
+
+> Este repositório reúne tudo do produto: a página/estúdio (front-end), o motor (Supabase Edge Functions) e a documentação. O Pintale saiu do ChatGPT Sites em 2026-12-10 — a casa dele agora é GitHub + Supabase.
+
+## Como funciona
+
+- **Front-end**: `index.html` (página pública + estúdio em um arquivo só), publicado pelo GitHub Pages.
+- **Backend**: projeto Supabase `isegbtdpxsuuwtsyeaaw` (sa-east-1)
+  - Edge Function `pintale` — o motor: autenticação, créditos, geração com IA (OpenAI), Kiwify.
+  - Edge Function `pintale-sandbox` — gêmea de testes (QA, Mercado Pago de homologação).
+  - Banco Postgres: `books`, `accounts`, `credit_events` (livro-caixa de créditos), `kiwify_checkouts`, `kiwify_sales`, `subscriptions`, `subscription_payments`.
+  - Storage privado `pintale-images` (uma pasta por usuário/livro).
+- **Pagamentos**: Kiwify (webhook credita automaticamente). Ofertas ativas:
+  - `livro-a4` — Livro A4 avulso: **R$ 19,90 = 50 créditos** (pagamento único)
+  - `editor-kdp` — Editor KDP: **R$ 49,90/mês = 140 créditos** (recorrente)
+
+## Custos de geração (créditos)
+
+| Etapa | Ação | Custo |
+|---|---|---|
+| Roteiro do livro | `generate` | 1 |
+| Ilustração (capa ou página) | `illustrate` | 5 |
+| Revisão de texto de página | `revise` | 1 |
+| Ajudante de ideias | `assist_prompt` | 1 |
+| Revisão visual | `visual_review` | 0 quando a ilustração já foi revisada na geração |
+
+Tipos de livro: `colorir`, `ler-colorir`, `história`, `educativo`, `bíblico`. Páginas por livro: 4–20 (+ capa).
+
+O contrato completo da API está em [`docs/contrato-api.md`](docs/contrato-api.md).
+
+## Livro de teste
+
+A capa do primeiro livro gerado de ponta a ponta nesta casa nova (2026-12-10) está em `livro-teste/`: **“Bento, o Cachorrinho Bombeiro”** — capa colorida + 4 páginas de colorir, personagem consistente, revisão visual automática aprovada. As páginas ficam no bucket `pintale-images` do Supabase, na conta de teste.
+
+## Publicação
+
+- **Front-end**: GitHub Pages a partir da branch `main` (raiz). Endereço: https://meusjogosonline2009-art.github.io/pintale/
+- **Função**: o `index.ts` da função `pintale` aceita apenas a origem do GitHub Pages (`siteOrigin`). Ao trocar o endereço do front, atualize `siteOrigin` e faça o deploy da função no painel do Supabase (Edge Functions → pintale → Deploy).
+- **Segredos** (painel do Supabase, nunca neste repo): `OPENAI_API_KEY`, tokens e IDs de produto da Kiwify (`PINTALE_KIWIFY_*`), `ADMIN_USER_ID`.
+
+## Regras do produto
+
+- Créditos não expiram; toda movimentação fica registrada em `credit_events`.
+- Nada de personagens protegidos nos livros à venda (a Amazon derruba) — só em testes internos.
+- Ao publicar no KDP: declarar o uso de IA, PDF com sangria 8,625 × 11,25", 300 DPI, mínimo de 24 páginas.

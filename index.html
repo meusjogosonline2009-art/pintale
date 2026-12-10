@@ -107,6 +107,11 @@ select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);bo
 .modal input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;padding:12px 14px;margin-bottom:12px;outline:none}
 .modal .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:16px}
 .modal .row{display:flex;gap:10px}
+.modal.wide{width:min(620px,100%);max-height:88vh;overflow:auto}
+.kdp-row{padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:14.5px;background:var(--panel2)}
+.kdp-sec{font-weight:700;margin:18px 0 8px;font-size:15.5px}
+.kdp-note{color:var(--mut);font-size:13.5px;line-height:1.55}
+.kdp-note li{margin-bottom:5px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--lime);color:#141503;font-weight:700;padding:13px 24px;border-radius:999px;z-index:200;transition:.3s;max-width:92vw;text-align:center;font-size:15px}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast.err{background:#FF7B6B;color:#2A0B06}
@@ -226,6 +231,7 @@ footer b{color:var(--ink)}
       <h2 id="studioTitle">Livro</h2>
       <button class="btn ghost" onclick="go('books')">Biblioteca</button>
       <button class="btn" onclick="exportPDF()">Exportar PDF / imprimir</button>
+      <button class="btn" onclick="openKDP()">Publicar no KDP</button>
     </div>
     <div class="studio">
       <aside class="pages">
@@ -282,6 +288,29 @@ footer b{color:var(--ink)}
   <div class="wrap"><span>Pintalê © 2026 · Criação independente · IA OpenAI</span><span class="hidden" id="exitDemoWrap">· <a href="#" onclick="exitDemo();return false"><b>Sair da demonstração</b></a></span></div>
 </footer>
 
+<div class="modal-bg" id="kdpModal">
+  <div class="modal wide">
+    <button class="x" onclick="closeKDP()">×</button>
+    <h3>Publicar no Amazon KDP</h3>
+    <p>Arquivos no padrão oficial do KDP: miolo em 300 DPI com sangria, desenhos de um lado só (verso em branco, como os livros que vendem) e capa completa com lombada calculada pelo número de páginas.</p>
+    <div id="kdpChecks"></div>
+    <div class="kdp-sec">Arquivos para enviar ao KDP</div>
+    <div class="row">
+      <button class="btn" style="flex:1;justify-content:center" onclick="kdpInterior()">Baixar miolo (PDF)</button>
+      <button class="btn" style="flex:1;justify-content:center" onclick="kdpCover()">Baixar capa completa (PDF)</button>
+    </div>
+    <input type="text" id="kdpAuthor" placeholder="Nome do autor ou selo (aparece na contracapa)" style="margin-top:12px">
+    <div class="kdp-sec">Antes de publicar, confira</div>
+    <ul class="kdp-note">
+      <li><b>Declaração de IA (obrigatória):</b> no passo de conteúdo do KDP, marque que o livro contém conteúdo gerado por IA (texto e imagens) — a Amazon permite, mas exige a declaração.</li>
+      <li><b>Preço:</b> US$ 9,99 é o ponto ideal no trim 8,5 × 11 — rende ~US$ 3,15 por venda; abaixo de US$ 9,99 o royalty cai de 60% para 50%.</li>
+      <li><b>Título e descrição em inglês:</b> quem compra está na Amazon.com; o miolo é de desenhos, então capriche no título, no subtítulo e nas 7 palavras-chave em inglês.</li>
+      <li><b>Nada de personagem protegido:</b> não publique personagens de marcas ou desenhos famosos (ex.: Bluey) — a Amazon derruba e pode encerrar a conta.</li>
+      <li><b>Pré-visualização:</b> depois de enviar, confira o livro no visualizador do KDP antes de aprovar.</li>
+    </ul>
+  </div>
+</div>
+
 <div class="modal-bg" id="loginModal">
   <div class="modal">
     <button class="x" onclick="closeLogin()">×</button>
@@ -298,6 +327,7 @@ footer b{color:var(--ink)}
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script>
 const API = "https://isegbtdpxsuuwtsyeaaw.supabase.co/functions/v1/pintale";
 const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzZWdidGRweHN1dXd0c3llYWF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQxOTgzMjYsImV4cCI6MjA3OTc3NDMyNn0.1C9WvVdENRiHFdcKqPgW6zJgxQNV8zHEmuBPaZRqhMU";
@@ -306,7 +336,7 @@ let me = null, offers = [], book = null, pageIdx = 0, demo = false;
 
 const $ = id => document.getElementById(id);
 const countSel = $("count");
-for (let i = 4; i <= 20; i++) { const o = document.createElement("option"); o.value = i; o.textContent = i; if (i === 6) o.selected = true; countSel.appendChild(o); }
+for (let i = 4; i <= 60; i++) { const o = document.createElement("option"); o.value = i; o.textContent = i + " páginas"; if (i === 40) o.selected = true; countSel.appendChild(o); }
 
 function toast(msg, err) {
   const t = $("toast"); t.textContent = msg; t.className = "toast show" + (err ? " err" : "");
@@ -586,6 +616,110 @@ async function loadAdmin() {
     const j = await api({ action: "admin" });
     $("adminOut").innerHTML = "<pre style='white-space:pre-wrap;color:var(--mut);font-size:13.5px'>" + escapeHtml(JSON.stringify(j, null, 2)) + "</pre>";
   } catch (e) { toast(e.message, true); }
+}
+
+// ===== Publicação no Amazon KDP =====
+let kdpBusy = false;
+function kdpSlug(s) { return (s || "livro").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "livro"; }
+function kdpDrawings() { return book.pages.slice(1).filter(p => p.imageUrl); }
+function kdpInteriorPages() { return kdpDrawings().length * 2; }
+function openKDP() {
+  if (!book) return;
+  if (demo) return toast("Na demonstração, a publicação no KDP fica indisponível.");
+  const d = kdpDrawings().length, total = kdpInteriorPages();
+  const miss = []; book.pages.forEach((p, i) => { if (i >= 1 && !p.imageUrl) miss.push(i); });
+  const rows = [
+    [book.format === "KDP 8,5 × 11", "Formato do livro: " + book.format + (book.format === "KDP 8,5 × 11" ? " — o certo para o KDP." : " — para vender no KDP, o ideal é o formato KDP 8,5 × 11.")],
+    [d >= 12, "Desenhos prontos: " + d + " → miolo com " + total + " páginas (verso de cada desenho em branco). Mínimo do KDP: 24 páginas."],
+    [miss.length === 0, miss.length ? "Páginas ainda sem ilustração: " + miss.join(", ") + "." : "Todas as páginas já têm ilustração."],
+    [!!(book.pages[0] && (book.pages[0].colorUrl || book.pages[0].imageUrl)), "Capa ilustrada pronta para montar a capa completa."]
+  ];
+  $("kdpChecks").innerHTML = rows.map(r => '<div class="kdp-row">' + (r[0] ? "✅ " : "⚠️ ") + escapeHtml(r[1]) + "</div>").join("");
+  $("kdpModal").classList.add("open");
+}
+function closeKDP() { $("kdpModal").classList.remove("open"); }
+async function kdpLoadImage(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Não consegui baixar uma imagem do livro.");
+  const blob = await res.blob();
+  const obj = URL.createObjectURL(blob);
+  try {
+    return await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = obj; });
+  } finally { setTimeout(() => URL.revokeObjectURL(obj), 5000); }
+}
+function kdpCanvas(img, W, H, lineClean, fill) {
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+  let s, w, h;
+  if (fill) { s = Math.max(W / img.naturalWidth, H / img.naturalHeight); }
+  else { s = Math.min(W / img.naturalWidth, H / img.naturalHeight); }
+  w = img.naturalWidth * s; h = img.naturalHeight * s;
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+  x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  if (lineClean) {
+    const id = x.getImageData(0, 0, W, H), px = id.data;
+    for (let i = 0; i < px.length; i += 4) {
+      let g = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+      g = g < 70 ? 0 : g > 185 ? 255 : Math.round((g - 70) * (255 / 115));
+      px[i] = px[i + 1] = px[i + 2] = g;
+    }
+    x.putImageData(id, 0, 0);
+  }
+  return c.toDataURL("image/jpeg", 0.92);
+}
+async function kdpInterior() {
+  if (kdpBusy) return;
+  const draws = kdpDrawings();
+  if (draws.length < 12) return toast("O KDP exige no mínimo 24 páginas no miolo: gere pelo menos 12 desenhos.", true);
+  if (!window.jspdf) return toast("A biblioteca de PDF não carregou. Verifique a conexão e tente de novo.", true);
+  kdpBusy = true;
+  try {
+    toast("Montando o miolo em 300 DPI com " + draws.length + " desenhos... pode demorar um pouco.");
+    const doc = new window.jspdf.jsPDF({ unit: "in", format: [8.625, 11.25], orientation: "portrait", compress: true });
+    for (let i = 0; i < draws.length; i++) {
+      if (i > 0) doc.addPage([8.625, 11.25], "portrait");
+      const img = await kdpLoadImage(draws[i].imageUrl);
+      doc.addImage(kdpCanvas(img, 2287, 3075, true, false), "JPEG", 0.5, 0.5, 7.625, 10.25);
+      doc.addPage([8.625, 11.25], "portrait");
+    }
+    doc.save(kdpSlug(book.title) + "-miolo-kdp.pdf");
+    toast("Miolo pronto: " + kdpInteriorPages() + " páginas no padrão do KDP.");
+  } catch (e) { toast(e.message || "Falhou ao montar o miolo.", true); }
+  kdpBusy = false;
+}
+async function kdpCover() {
+  if (kdpBusy) return;
+  const total = kdpInteriorPages();
+  if (total < 24) return toast("A capa depende do miolo: gere pelo menos 12 desenhos (24 páginas) primeiro.", true);
+  const cover = book.pages[0];
+  if (!cover || !(cover.colorUrl || cover.imageUrl)) return toast("A página de capa ainda não tem ilustração.", true);
+  if (!window.jspdf) return toast("A biblioteca de PDF não carregou. Verifique a conexão e tente de novo.", true);
+  kdpBusy = true;
+  try {
+    toast("Montando a capa completa com lombada...");
+    const spine = Math.max(total * 0.002252, 0.06);
+    const W = 17.25 + spine, H = 11.25;
+    const doc = new window.jspdf.jsPDF({ unit: "in", format: [W, H], orientation: "landscape", compress: true });
+    doc.setFillColor(13, 14, 7); doc.rect(0, 0, W, H, "F");
+    const img = await kdpLoadImage(cover.colorUrl || cover.imageUrl);
+    doc.addImage(kdpCanvas(img, 2588, 3375, false, true), "JPEG", 8.625 + spine, 0, 8.625, 11.25);
+    doc.setFillColor(205, 251, 71); doc.rect(8.625, 0, spine, H, "F");
+    doc.setTextColor(205, 251, 71); doc.setFont("helvetica", "bold"); doc.setFontSize(21);
+    doc.text(book.title || "", 0.6, 1.15, { maxWidth: 7.3 });
+    doc.setTextColor(238, 240, 228); doc.setFont("helvetica", "normal"); doc.setFontSize(11.5);
+    doc.text("Coloring book with single-sided pages — perfect for markers, gel pens and colored pencils. One drawing per sheet, with a blank back to protect the next page.", 0.6, 1.75, { maxWidth: 7.3 });
+    const author = $("kdpAuthor").value.trim();
+    if (author) { doc.setFontSize(12.5); doc.setTextColor(205, 251, 71); doc.text(author, 0.6, 10.55); }
+    doc.setFillColor(255, 255, 255); doc.rect(6.25, 9.675, 2.0, 1.2, "F");
+    if (spine >= 0.35) {
+      doc.setTextColor(13, 14, 7); doc.setFont("helvetica", "bold"); doc.setFontSize(11);
+      doc.text(book.title || "", 8.625 + spine / 2, H / 2, { angle: 90, align: "center" });
+    }
+    doc.save(kdpSlug(book.title) + "-capa-kdp.pdf");
+    toast("Capa completa pronta (lombada de " + spine.toFixed(2) + " pol. para " + total + " páginas).");
+  } catch (e) { toast(e.message || "Falhou ao montar a capa.", true); }
+  kdpBusy = false;
 }
 
 (async function init() {

@@ -1,1 +1,53 @@
-IyBDb250cmF0byBkYSBBUEkg4oCUIEVkZ2UgRnVuY3Rpb24gYHBpbnRhbGVgCgpFbmRwb2ludCDDum5pY286IGBQT1NUIGh0dHBzOi8vaXNlZ2J0ZHB4c3V1d3RzeWVhYXcuc3VwYWJhc2UuY28vZnVuY3Rpb25zL3YxL3BpbnRhbGVgCgotIENvcnBvIEpTT046IGB7ICJhY3Rpb24iOiAiPGHDp8Ojbz4iLCAuLi5jYW1wb3MgfWAgKG3DoXguIDUwMCBLQikuCi0gQ2FiZcOnYWxob3M6IGBhcGlrZXk6IDxjaGF2ZSBww7pibGljYSBkbyBTdXBhYmFzZT5gIGUsIG5hcyBhw6fDtWVzIGF1dGVudGljYWRhcywgYEF1dGhvcml6YXRpb246IEJlYXJlciA8YWNjZXNzX3Rva2VuPmAuCi0gQSBvcmlnZW0gKGhlYWRlciBgT3JpZ2luYCkgcHJlY2lzYSBzZXIgYSBkbyBmcm9udC1lbmQgb2ZpY2lhbCDigJQgZGVmaW5pZGEgZW0gYHNpdGVPcmlnaW5gIG5vIGBpbmRleC50c2AuCi0gRXJyb3Mgdm9sdGFtIGNvbW8gYHsgImVycm9yIjogIm1lbnNhZ2VtIGVtIHBvcnR1Z3XDqnMiIH1gIGNvbSBvIHN0YXR1cyBIVFRQIGNvcnJlc3BvbmRlbnRlLgoKIyMgQcOnw7VlcyBww7pibGljYXMKCnwgQcOnw6NvIHwgQ2FtcG9zIHwgUmV0b3JubyB8CnwtLS18LS0tfC0tLXwKfCBgY29uZmlnYCB8IOKAlCB8IGB7IGNvbmZpZ3VyZWQsIGFpQXZhaWxhYmxlLCBvZmZlciwga2l3aWZ5T2ZmZXJzW10gfWAgfAp8IGBzaWdudXBgIHwgYGVtYWlsYCwgYHBhc3N3b3JkYCAoOOKAkzEyOCkgfCBgeyBzZXNzaW9uIFx8IG51bGwgfWAgKG51bGwgPSBjb25maXJtYXIgZS1tYWlsKSB8CnwgYGxvZ2luYCB8IGBlbWFpbGAsIGBwYXNzd29yZGAgfCBgeyBzZXNzaW9uIH1gIHwKfCBgcmVmcmVzaF9zZXNzaW9uYCB8IGByZWZyZXNoX3Rva2VuYCB8IGB7IGFjY2Vzc190b2tlbiwgcmVmcmVzaF90b2tlbiB9YCB8Cgpgc2Vzc2lvbiA9IHsgYWNjZXNzX3Rva2VuLCByZWZyZXNoX3Rva2VuLCB1c2VyOiB7IGlkLCBlbWFpbCB9IH1gCgojIyBBw6fDtWVzIGF1dGVudGljYWRhcwoKfCBBw6fDo28gfCBDYW1wb3MgfCBDdXN0byB8IFJldG9ybm8gfAp8LS0tfC0tLXwtLS18LS0tfAp8IGBtZWAgfCDigJQgfCDigJQgfCBgeyB1c2VyLCBhZG1pbiwgY3JlZGl0cyB9YCAoY3JpYSBhIGNvbnRhIGRlIGNyw6lkaXRvcyBzZSBmYWx0YXIpIHwKfCBgZ2VuZXJhdGVgIHwgYHByb21wdGAgKOKJpDQwMDApLCBga2luZGAsIGBmb3JtYXRgLCBgY291bnRgICg04oCTMjApLCBgZ3VpZGVkP2AgfCAxIHwgYHsgYm9vayB9YCDigJQgcm90ZWlybyBjb21wbGV0byBjb20gZWxlbmNvIHwKfCBgY3JlYXRlYCB8IGlkZW0gfCAwIHwgYHsgYm9vayB9YCDigJQgbGl2cm8gdmF6aW8gKGNhcGEgKyBww6FnaW5hcyBlbSBicmFuY28pIHwKfCBgY2FzdGAgfCBgaWRgIHwgMSBzZSBwcmVjaXNhciByZWdlcmFyIHwgYHsgY2FzdCB9YCDigJQgZWxlbmNvIGRlIHBlcnNvbmFnZW5zIHwKfCBgaWxsdXN0cmF0ZWAgfCBgaWRgLCBgaW5kZXhgLCBgb25seU1pc3Npbmc/YCB8IDUgfCBgeyBwYWdlIH1gIGNvbSBgaW1hZ2VVcmxgIGFzc2luYWRhIHwKfCBgdmlzdWFsX3Jldmlld2AgfCBgaWRgLCBgaW5kZXhgIHwgMCBzZSBqw6EgcmV2aXNhZGEgfCBgeyB2aXN1YWw6IHsgdmVyZGljdCwgaXNzdWVzIH0gfWAgfAp8IGB2aXN1YWxfYXBwcm92ZWAgfCBgaWRgLCBgaW5kZXhgIHwgMCB8IGFwcm92YSBtYW51YWxtZW50ZSBhIHDDoWdpbmEgfAp8IGByZXZpc2VgIHwgYGlkYCwgYGluZGV4YCwgYGluc3RydWN0aW9uYCAo4omkMjAwMCkgfCAxIHwgYHsgcGFnZSB9YCByZXZpc2FkYSB8CnwgYGNvbG9yaXplYCB8IGBpZGAsIGBpbmRleGAgKOKJpTEsIHPDsyBgY29sb3JpcmApIHwg4oCUIHwgYHsgcGFnZSB9YCBjb20gYGNvbG9yVXJsYCAodmVyc8OjbyBjb2xvcmlkYSkgfAp8IGBhc3Npc3RfcHJvbXB0YCB8IGBicmllZmAgKDPigJMzMjAwKSwgYHNjb3BlYCAoYGJvb2tgL2Bjb3ZlcmAvYHBhZ2VgKSwgYGlkP2AsIGBpbmRleD9gLCBga2luZD9gIHwgMSB8IHN1Z2VzdMOjbyBkZSBkZXNjcmnDp8OjbyB8CnwgYGxpc3RgIHwgYHN1bW1hcnk/YCB8IOKAlCB8IGB7IGJvb2tzIH1gIChjb20gYHN1bW1hcnk6dHJ1ZWAsIHZlbSBgcGFnZUNvdW50YCkgfAp8IGBnZXRfYm9va2AgfCBgaWRgIHwg4oCUIHwgYHsgYm9vayB9YCB8CnwgYHNhdmVgIHwgYGJvb2tgIChvYmpldG8gY29tcGxldG8pIHwg4oCUIHwgYHsgb2sgfWAgfAp8IGBkZWxldGVgIHwgYGlkYCB8IOKAlCB8IGB7IG9rIH1gIHwKfCBga2l3aWZ5X2NoZWNrb3V0YCB8IGBvZmZlcmAgKGBsaXZyby1hNGAgb3UgYGVkaXRvci1rZHBgKSB8IOKAlCB8IGB7IHVybCB9YCBkbyBjaGVja291dCAoZXhpZ2UgZS1tYWlsIGNvbmZpcm1hZG87IGFkbWluIG7Do28gY29tcHJhKSB8CnwgYHN1YnNjcmlwdGlvbmAgfCDigJQgfCDigJQgfCBhc3NpbmF0dXJhcyBlIMO6bHRpbW8gcGFnYW1lbnRvIHwKfCBgY2FuY2VsX3N1YnNjcmlwdGlvbmAgfCBgaWRgIHwg4oCUIHwgY2FuY2VsYSBhc3NpbmF0dXJhIChNZXJjYWRvIFBhZ28pIHwKCmBib29rID0geyBpZCwgdGl0bGUsIGtpbmQsIGZvcm1hdCwgcHJvbXB0LCBwYWdlczogW3sgdGl0bGUsIHRleHQsIHByb21wdCwgaW1hZ2VQYXRoPywgaW1hZ2VVcmw/LCBjb2xvclBhdGg/LCBjb2xvclVybD8sIHZpc3VhbD8sIGNhc3Q/IH1dIH1gCkEgcMOhZ2luYSAwIMOpIGEgY2FwYS4gVGlwb3M6IGBjb2xvcmlyYCwgYGxlci1jb2xvcmlyYCwgYGhpc3TDs3JpYWAsIGBlZHVjYXRpdm9gLCBgYsOtYmxpY29gLiBGb3JtYXRvczogYEE0YCwgYEE1YCwgYEtEUCA4LDUgw5cgMTFgLgoKIyMgV2ViaG9va3MgKGNoYW1hZG9zIHBlbG9zIHNlcnZpw6dvcywgbsOjbyBwZWxvIGZyb250KQoKLSBgUE9TVCAuLi4vcGludGFsZT93ZWJob29rPWtpd2lmeWAg4oCUIHZlbmRhcyBkYSBLaXdpZnkgKGFzc2luYXR1cmEgSE1BQyB2YWxpZGFkYSBubyBga2l3aWZ5Lm1qc2ApOyBjcmVkaXRhIGEgY29udGEgcGVsbyBlLW1haWwgZGEgY29tcHJhLgotIGBQT1NUIC4uLi9waW50YWxlP3dlYmhvb2s9bXBgIOKAlCBNZXJjYWRvIFBhZ28gKGFzc2luYXR1cmFzOyBkZXNsaWdhZG8gZW0gcHJvZHXDp8OjbywgdXNhZG8gbm8gUUEvc2FuZGJveCkuCgojIyBBZG1pbmlzdHJhw6fDo28KCkHDp8O1ZXMgYGFkbWluYCAvIGBhZG1pbl91cGRhdGVfdXNlcmAgLyBgZ3JhbnRgIGV4aXN0ZW0gbm8gYGNvcmUubWpzYCBlIHPDsyByZXNwb25kZW0gYW8gdXN1w6FyaW8gY3VqbyBpZCBlc3TDoSBlbSBgQURNSU5fVVNFUl9JRGAuCg==
+# Contrato da API — Edge Function `pintale`
+
+Endpoint único: `POST https://isegbtdpxsuuwtsyeaaw.supabase.co/functions/v1/pintale`
+
+- Corpo JSON: `{ "action": "<ação>", ...campos }` (máx. 500 KB).
+- Cabeçalhos: `apikey: <chave pública do Supabase>` e, nas ações autenticadas, `Authorization: Bearer <access_token>`.
+- A origem (header `Origin`) precisa ser a do front-end oficial — definida em `siteOrigin` no `index.ts`.
+- Erros voltam como `{ "error": "mensagem em português" }` com o status HTTP correspondente.
+
+## Ações públicas
+
+| Ação | Campos | Retorno |
+|---|---|---|
+| `config` | — | `{ configured, aiAvailable, offer, kiwifyOffers[] }` |
+| `signup` | `email`, `password` (8–128) | `{ session \| null }` (null = confirmar e-mail) |
+| `login` | `email`, `password` | `{ session }` |
+| `refresh_session` | `refresh_token` | `{ access_token, refresh_token }` |
+
+`session = { access_token, refresh_token, user: { id, email } }`
+
+## Ações autenticadas
+
+| Ação | Campos | Custo | Retorno |
+|---|---|---|---|
+| `me` | — | — | `{ user, admin, credits }` (cria a conta de créditos se faltar) |
+| `generate` | `prompt` (≤4000), `kind`, `format`, `count` (4–20), `guided?` | 1 | `{ book }` — roteiro completo com elenco |
+| `create` | idem | 0 | `{ book }` — livro vazio (capa + páginas em branco) |
+| `cast` | `id` | 1 se precisar regerar | `{ cast }` — elenco de personagens |
+| `illustrate` | `id`, `index`, `onlyMissing?` | 5 | `{ page }` com `imageUrl` assinada |
+| `visual_review` | `id`, `index` | 0 se já revisada | `{ visual: { verdict, issues } }` |
+| `visual_approve` | `id`, `index` | 0 | aprova manualmente a página |
+| `revise` | `id`, `index`, `instruction` (≤2000) | 1 | `{ page }` revisada |
+| `colorize` | `id`, `index` (≥1, só `colorir`) | — | `{ page }` com `colorUrl` (versão colorida) |
+| `assist_prompt` | `brief` (3–3200), `scope` (`book`/`cover`/`page`), `id?`, `index?`, `kind?` | 1 | sugestão de descrição |
+| `list` | `summary?` | — | `{ books }` (com `summary:true`, vem `pageCount`) |
+| `get_book` | `id` | — | `{ book }` |
+| `save` | `book` (objeto completo) | — | `{ ok }` |
+| `delete` | `id` | — | `{ ok }` |
+| `kiwify_checkout` | `offer` (`livro-a4` ou `editor-kdp`) | — | `{ url }` do checkout (exige e-mail confirmado; admin não compra) |
+| `subscription` | — | — | assinaturas e último pagamento |
+| `cancel_subscription` | `id` | — | cancela assinatura (Mercado Pago) |
+
+`book = { id, title, kind, format, prompt, pages: [{ title, text, prompt, imagePath?, imageUrl?, colorPath?, colorUrl?, visual?, cast? }] }`
+A página 0 é a capa. Tipos: `colorir`, `ler-colorir`, `história`, `educativo`, `bíblico`. Formatos: `A4`, `A5`, `KDP 8,5 × 11`.
+
+## Webhooks (chamados pelos serviços, não pelo front)
+
+- `POST .../pintale?webhook=kiwify` — vendas da Kiwify (assinatura HMAC validada no `kiwify.mjs`); credita a conta pelo e-mail da compra.
+- `POST .../pintale?webhook=mp` — Mercado Pago (assinaturas; desligado em produção, usado no QA/sandbox).
+
+## Administração
+
+Ações `admin` / `admin_update_user` / `grant` existem no `core.mjs` e só respondem ao usuário cujo id está em `ADMIN_USER_ID`.

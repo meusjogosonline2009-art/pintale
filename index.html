@@ -3,468 +3,595 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pintale — Livros de colorir com IA, prontos para A4 e KDP</title>
-<meta name="description" content="Descreva a ideia e o Pintale cria o livro de colorir completo: roteiro, personagens consistentes e ilustrações em traço limpo, nos formatos A4 e KDP 8,5 × 11.">
+<title>Pintalê — Imagine. Crie. Vire a página.</title>
+<meta name="description" content="Transforme suas ideias em livros infantis e de colorir. Converse com o Pintalê, personalize cada página e imprima sua criação.">
 <style>
-  :root{
-    --paper:#FFF9EF; --paper2:#FFF3DF; --ink:#221D15; --ink2:#5C5546;
-    --coral:#FF6B4A; --coral-d:#E8502F; --sun:#FFC53D; --teal:#2BB3A3;
-    --card:#FFFFFF; --line:#EFE3CC; --ok:#1E9E6A; --err:#D64545;
-    --radius:18px; --shadow:0 10px 30px rgba(34,29,21,.08);
-  }
-  *{box-sizing:border-box; margin:0; padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; background:var(--paper); color:var(--ink); line-height:1.55}
-  img{max-width:100%}
-  a{color:var(--coral-d)}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
-  header{position:sticky; top:0; z-index:50; background:rgba(255,249,239,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
-  .bar{display:flex; align-items:center; gap:14px; padding:12px 0}
-  .logo{display:flex; align-items:center; gap:9px; font-weight:800; font-size:1.35rem; letter-spacing:-.02em; color:var(--ink); text-decoration:none}
-  .logo svg{flex:none}
-  nav{margin-left:auto; display:flex; align-items:center; gap:16px; flex-wrap:wrap}
-  nav a{color:var(--ink2); text-decoration:none; font-weight:600; font-size:.95rem}
-  nav a:hover{color:var(--ink)}
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer; font-weight:700; font-size:1rem; padding:12px 22px; border-radius:999px; background:var(--coral); color:#fff; text-decoration:none; transition:.15s; box-shadow:0 6px 16px rgba(255,107,74,.35)}
-  .btn:hover{background:var(--coral-d); transform:translateY(-1px)}
-  .btn:disabled{opacity:.55; cursor:not-allowed; transform:none}
-  .btn.ghost{background:#fff; color:var(--ink); border:2px solid var(--line); box-shadow:none}
-  .btn.ghost:hover{border-color:var(--ink)}
-  .btn.small{padding:8px 16px; font-size:.9rem}
-  .btn.teal{background:var(--teal); box-shadow:0 6px 16px rgba(43,179,163,.3)}
-  .chip{display:inline-flex; align-items:center; gap:6px; background:var(--paper2); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:700; font-size:.9rem}
-  .hero{padding:56px 0 30px}
-  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:36px; align-items:center}
-  .hero h1{font-size:2.6rem; line-height:1.12; letter-spacing:-.02em}
-  .hero h1 .hl{background:linear-gradient(transparent 62%, var(--sun) 62%); padding:0 2px}
-  .hero p.lead{font-size:1.15rem; color:var(--ink2); margin:18px 0 26px}
-  .hero-art{border-radius:24px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line); transform:rotate(1.2deg)}
-  .hero-art img{display:block; width:100%}
-  .hero-art figcaption{background:#fff; padding:10px 14px; font-size:.85rem; color:var(--ink2)}
-  section{padding:44px 0}
-  h2{font-size:1.8rem; letter-spacing:-.01em; margin-bottom:8px}
-  .sub{color:var(--ink2); margin-bottom:26px; max-width:640px}
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
-  .step{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
-  .step .n{width:38px; height:38px; border-radius:50%; background:var(--paper2); display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:12px}
-  .step h3{margin-bottom:6px}
-  .step p{color:var(--ink2); font-size:.95rem}
-  .plans{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; max-width:760px}
-  .plan{background:var(--card); border:2px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow)}
-  .plan.hot{border-color:var(--coral)}
-  .plan .price{font-size:2rem; font-weight:800}
-  .plan .price small{font-size:1rem; color:var(--ink2); font-weight:600}
-  .plan ul{margin:14px 0 20px 18px; color:var(--ink2)}
-  .plan .tag{display:inline-block; background:var(--coral); color:#fff; font-size:.75rem; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:10px}
-  .note{font-size:.88rem; color:var(--ink2)}
-  /* Estúdio */
-  #estudio{background:linear-gradient(var(--paper2), var(--paper)); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
-  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
-  label{display:block; font-weight:700; font-size:.92rem; margin:14px 0 6px}
-  label:first-child{margin-top:0}
-  input, select, textarea{width:100%; padding:12px 14px; border:2px solid var(--line); border-radius:12px; font:inherit; background:#fff; color:var(--ink)}
-  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--coral)}
-  textarea{resize:vertical; min-height:84px}
-  .row{display:flex; gap:12px; flex-wrap:wrap}
-  .row > *{flex:1}
-  .msg{border-radius:12px; padding:12px 16px; margin:14px 0; font-size:.95rem; display:none}
-  .msg.ok{display:block; background:#E7F7EE; border:1px solid #BDE8CF; color:#14532D}
-  .msg.err{display:block; background:#FDECEC; border:1px solid #F5C6C6; color:#7F1D1D}
-  .msg.info{display:block; background:#FFF6E0; border:1px solid #F2DFA7; color:#664D03}
-  .books{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; margin-top:16px}
-  .book{background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; cursor:pointer; transition:.15s}
-  .book:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
-  .book img{width:100%; height:190px; object-fit:cover; display:block; background:var(--paper2)}
-  .book .meta{padding:12px 14px}
-  .book .meta b{display:block; font-size:.98rem}
-  .book .meta span{font-size:.82rem; color:var(--ink2)}
-  .pages{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:14px; margin-top:16px}
-  .page{background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden}
-  .page img{width:100%; display:block; background:#fff}
-  .page .pmeta{padding:10px 12px; font-size:.85rem}
-  .page .pmeta b{display:block}
-  .page .acts{display:flex; gap:6px; flex-wrap:wrap; padding:0 12px 12px}
-  .mini{border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:5px 12px; font-size:.8rem; font-weight:700; cursor:pointer; color:var(--ink); text-decoration:none}
-  .mini:hover{border-color:var(--ink)}
-  .progress{height:12px; background:var(--paper2); border-radius:999px; overflow:hidden; margin:12px 0; display:none}
-  .progress i{display:block; height:100%; background:var(--teal); width:0; transition:.3s}
-  .hidden{display:none !important}
-  footer{padding:34px 0 44px; color:var(--ink2); font-size:.9rem}
-  @media (max-width:820px){
-    .hero-grid, .steps, .plans, .grid2{grid-template-columns:1fr}
-    .hero h1{font-size:2rem}
-    nav a.txt{display:none}
-  }
+:root{
+  --bg:#0B0C09; --bg2:#101108; --panel:#16170F; --panel2:#1C1D12; --line:#2B2C1D;
+  --lime:#CDFB47; --lime-d:#B8E62E; --ink:#F4F5EA; --mut:#A7AB8E; --pink:#FF7BAC;
+  --r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,12,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:26px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:-.5px;text-decoration:none}
+.logo .mark{width:38px;height:38px;background:var(--lime);border-radius:11px;display:grid;place-items:center;flex:none}
+.logo .dot{color:var(--lime)}
+nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:15px}
+nav a.nl{color:var(--ink);text-decoration:none;opacity:.85}
+nav a.nl:hover{opacity:1;color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#141503;border:none;font-weight:700;font-size:15px;padding:11px 22px;border-radius:999px;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--lime-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #3A3B28}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn.small{padding:8px 16px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:wait}
+.credits{background:var(--panel2);border:1px solid var(--line);color:var(--lime);font-weight:700;padding:7px 14px;border-radius:999px;font-size:14px}
+.demo-banner{border:1.5px dashed #4A4D2E;border-radius:12px;padding:12px 18px;color:#D8DBBE;font-size:14.5px;margin:22px 0 0;background:rgba(205,251,71,.04)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:54px 0 30px}
+.kicker{color:var(--lime);font-size:12.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(44px,6.2vw,74px);line-height:1.02;font-weight:800;letter-spacing:-1.5px}
+.hero h1 .lime{color:var(--lime)}
+.hero p.sub{color:#C9CCB2;font-size:18px;margin:22px 0 28px;max-width:480px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-card{background:var(--lime);border-radius:26px;padding:26px 28px;color:#141503}
+.hero-card .hc-k{font-size:12.5px;font-weight:800;letter-spacing:2.5px;margin-bottom:8px}
+.hero-card svg{width:100%;height:auto;display:block}
+.sec-k{color:var(--lime);font-size:12.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin:38px 0 16px}
+.starts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.start{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:left;color:var(--ink);transition:.15s;width:100%}
+.start:hover{border-color:var(--lime)}
+.start .ic{font-size:24px;color:var(--lime);display:block;margin-bottom:12px}
+.start b{font-size:17px;display:block;margin-bottom:8px}
+.start span{color:var(--mut);font-size:14px}
+.create-box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px}
+.create-box textarea{width:100%;background:transparent;border:none;color:var(--ink);font:inherit;font-size:16.5px;resize:vertical;min-height:56px;outline:none}
+.create-box textarea::placeholder{color:#7C7F68}
+.create-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:inherit;font-size:14.5px}
+.cost-hint{color:var(--mut);font-size:13.5px;width:100%}
+.steps h2{font-size:32px;font-weight:800;letter-spacing:-.5px;margin:52px 0 10px}
+.steps p{color:var(--mut);font-size:16px;padding-bottom:44px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:8px 0 50px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.plan .pk{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.plan .price{font-size:38px;font-weight:800;margin:10px 0 4px}
+.plan .pd{color:var(--mut);font-size:14.5px;margin-bottom:18px}
+.books-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 20px}
+.books-head h2{font-size:32px;font-weight:800}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-bottom:50px}
+.book{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.book .bt{background:var(--lime);color:#141503;border-radius:12px;padding:18px;min-height:118px;display:flex;align-items:flex-end;font-weight:800;font-size:21px;line-height:1.2}
+.book .bm{color:var(--mut);font-size:14px;margin:12px 2px}
+.book .ba{display:flex;gap:10px}
+.studio-k{margin-top:26px}
+.studio-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 20px}
+.studio-head h2{font-size:30px;font-weight:800;margin-right:auto;letter-spacing:-.5px}
+.studio{display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start;padding-bottom:20px}
+.pages{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.pages .ph{display:flex;align-items:center;justify-content:space-between;font-weight:700;margin-bottom:12px}
+.pages .ph button{width:34px;height:34px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:18px}
+.pg{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 14px;margin-bottom:8px;font-size:14.5px}
+.pg.on{border-color:var(--lime);color:var(--lime);font-weight:700}
+.pages .pm{display:flex;gap:8px;margin-top:6px}
+.pages .pm button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13.5px}
+.pages .meta{color:var(--mut);font-size:13.5px;margin-top:12px}
+.pageview{background:#fff;color:#191919;border-radius:8px;min-height:520px;padding:44px 40px;display:flex;flex-direction:column;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.pageview h3{font-size:27px;font-weight:800;text-align:center;margin-bottom:26px;color:#191919}
+.pageview img{max-width:82%;max-height:430px;object-fit:contain}
+.pageview .pnum{margin-top:auto;color:#9a9a8a;font-size:13px;padding-top:20px}
+.pageview .empty{color:#8a8a7a;text-align:center;margin:auto;font-size:16px;max-width:300px}
+.editor{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:20px}
+.editor h3{font-size:19px;margin-bottom:14px}
+.editor label{display:block;color:var(--mut);font-size:14px;margin:12px 0 6px}
+.editor input[type=text],.editor textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:11px 14px;outline:none}
+.editor input[type=text]:focus,.editor textarea:focus{border-color:var(--lime)}
+.editor textarea{resize:vertical;min-height:52px}
+.ed-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ed-btns button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:14.5px;font-weight:600}
+.ed-btns button:hover{border-color:var(--lime)}
+.progress{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:16px;display:none}
+.progress i{display:block;height:100%;background:var(--lime);width:0;transition:.3s}
+.chat-box{border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px;background:var(--panel)}
+.chat-box label{color:var(--ink);font-size:15px;margin:0 0 8px}
+.modal-bg{position:fixed;inset:0;background:rgba(4,5,2,.72);display:none;place-items:center;z-index:100;padding:18px}
+.modal-bg.open{display:grid}
+.modal{background:#1A1B11;border:1px solid var(--line);border-radius:22px;padding:30px;width:min(430px,100%);position:relative}
+.modal h3{font-size:24px;margin-bottom:6px}
+.modal p{color:var(--mut);font-size:14.5px;margin-bottom:16px}
+.modal input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;padding:12px 14px;margin-bottom:12px;outline:none}
+.modal .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:16px}
+.modal .row{display:flex;gap:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--lime);color:#141503;font-weight:700;padding:13px 24px;border-radius:999px;z-index:200;transition:.3s;max-width:92vw;text-align:center;font-size:15px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.err{background:#FF7B6B;color:#2A0B06}
+footer{border-top:1px solid var(--line);margin-top:30px}
+footer .wrap{padding:24px 22px;color:var(--mut);font-size:14.5px;display:flex;gap:8px;flex-wrap:wrap}
+footer b{color:var(--ink)}
+.hidden{display:none!important}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .starts{grid-template-columns:1fr 1fr}
+  .studio{grid-template-columns:1fr}
+  nav a.nl{display:none}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Pintale">
-      <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#FFC53D"/><path d="M24 8a16 16 0 1 0 0 32c2.5 0 3.6-1.7 3.6-3.4 0-2.4-2.2-3-2.2-5 0-1.7 1.3-3 3.3-3H32a8 8 0 0 0 8-8C40 13.5 32.8 8 24 8Z" fill="#FF6B4A"/><circle cx="17" cy="19" r="3" fill="#fff"/><circle cx="24" cy="14.5" r="3" fill="#2BB3A3"/><circle cx="31.5" cy="19" r="3" fill="#fff"/></svg>
-      Pintale
+  <div class="wrap top">
+    <a class="logo" href="#" onclick="go('home');return false">
+      <span class="mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 20l1.2-4.2L16.6 4.4a2.1 2.1 0 013 3L8.2 18.8L4 20z" fill="#141503"/><path d="M14.8 6.2l3 3" stroke="#CDFB47" stroke-width="1.6"/></svg></span>
+      pintalê<span class="dot">.</span>
     </a>
     <nav>
-      <a class="txt" href="#como">Como funciona</a>
-      <a class="txt" href="#precos">Preços</a>
-      <a href="#estudio">Estúdio</a>
-      <span class="chip hidden" id="chipCreditos" title="Seus créditos">🎨 <span id="creditosValor">0</span> créditos</span>
-      <button class="btn small ghost hidden" id="btnSair">Sair</button>
+      <a class="nl" href="#" onclick="go('home');return false">Criar</a>
+      <a class="nl" href="#" onclick="go('books');return false">Meus livros</a>
+      <a class="nl" href="#" onclick="go('plans');return false">Planos</a>
+      <a class="nl hidden" id="navAdmin" href="#" onclick="go('admin');return false">Admin</a>
+      <span class="credits hidden" id="creditsChip">0 créditos</span>
+      <button class="btn small" id="authBtn" onclick="onAuthBtn()">Acesso demo</button>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <div class="wrap hero">
-    <div class="hero-grid">
+<main class="wrap">
+  <div class="demo-banner hidden" id="demoBanner">Demonstração local: livros de exemplo, sem IA real, sem pagamentos. Nenhum crédito é consumido.</div>
+
+  <section id="view-home">
+    <div class="hero">
       <div>
-        <h1>Descreva a ideia. O Pintale <span class="hl">desenha o livro</span> de colorir inteiro.</h1>
-        <p class="lead">Roteiro, personagens consistentes e ilustrações em traço limpo, prontos para imprimir em A4 ou publicar no Amazon KDP (8,5 × 11). Sem saber desenhar, sem montar página por página.</p>
-        <a class="btn" href="#estudio">Criar meu livro</a>
-        <a class="btn ghost" href="#precos">Ver preços</a>
-        <p class="note" style="margin-top:14px">Feito para criadores brasileiros: pague com Pix pela Kiwify e receba créditos na hora.</p>
+        <div class="kicker">✦ Seu agente criativo de livros</div>
+        <h1>Imagine.<br>Crie.<br><span class="lime">Vire a página.</span></h1>
+        <p class="sub">Transforme suas ideias em livros infantis e de colorir. Converse com o Pintalê, personalize cada página e imprima sua criação.</p>
+        <div class="cta">
+          <button class="btn" onclick="focusCreate()">Começar a criar ↗</button>
+          <button class="btn ghost" onclick="go('plans')">Ver planos</button>
+        </div>
       </div>
-      <figure class="hero-art">
-        <img src="livro-teste/capa-bento.webp" alt="Capa de livro de colorir gerada pelo Pintale: o cachorrinho bombeiro Bento">
-        <figcaption>Capa gerada pelo Pintale no teste real — “Bento, o Cachorrinho Bombeiro”.</figcaption>
-      </figure>
+      <div class="hero-card">
+        <div class="hc-k">DO RABISCO AO LIVRO</div>
+        <svg viewBox="0 0 340 215" role="img" aria-label="Livro aberto com raposa para colorir e raposa colorida">
+          <path d="M170 28 C140 12 92 10 46 20 L46 178 C92 168 140 170 170 186 C200 170 248 168 294 178 L294 20 C248 10 200 12 170 28 Z" fill="#FFFDF4" stroke="#191919" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M170 28 L170 186" stroke="#191919" stroke-width="4"/>
+          <path d="M78 62 L96 44 L112 60 L128 44 L144 62 C140 92 124 106 111 106 C98 106 82 92 78 62 Z" fill="none" stroke="#191919" stroke-width="4.5" stroke-linejoin="round"/>
+          <circle cx="99" cy="80" r="3.6" fill="#191919"/><circle cx="123" cy="80" r="3.6" fill="#191919"/>
+          <path d="M104 94 L118 94 L111 101 Z" fill="#191919"/>
+          <path d="M196 62 L214 44 L230 60 L246 44 L262 62 C258 92 242 106 229 106 C216 106 200 92 196 62 Z" fill="#F08A2E" stroke="#191919" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M196 62 C200 92 216 106 229 106 C242 106 258 92 262 62 C252 84 240 90 229 90 C218 90 206 84 196 62Z" fill="#FBE3B0"/>
+          <circle cx="217" cy="80" r="3.6" fill="#191919"/><circle cx="241" cy="80" r="3.6" fill="#191919"/>
+          <path d="M222 94 L236 94 L229 101 Z" fill="#191919"/>
+          <path d="M52 34 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5Z" fill="#FFFDF4" stroke="#191919" stroke-width="3" stroke-linejoin="round"/>
+          <g transform="rotate(38 292 158)"><rect x="285" y="118" width="13" height="52" rx="3" fill="#FF7BAC" stroke="#191919" stroke-width="3.5"/><path d="M285 170 h13 l-6.5 14z" fill="#FBE3B0" stroke="#191919" stroke-width="3.5" stroke-linejoin="round"/></g>
+        </svg>
+      </div>
     </div>
-  </div>
 
-  <section id="como">
-    <div class="wrap">
-      <h2>Como funciona</h2>
-      <p class="sub">Três passos e o livro nasce. Você acompanha página por página e só gasta crédito no que aprovar.</p>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Descreva a ideia</h3><p>Conte a história ou o tema (“um gato astronauta”, “dinossauros bebês”) e escolha tipo, formato e número de páginas. Travou? O ajudante de ideias escreve a descrição com você.</p></div>
-        <div class="step"><div class="n">2</div><h3>A IA cria e desenha</h3><p>O Pintale escreve o roteiro, define o elenco para o personagem ser o mesmo em todas as páginas e ilustra capa e páginas em traço limpo, sem cinza — do jeito que livro de colorir precisa.</p></div>
-        <div class="step"><div class="n">3</div><h3>Baixe e publique</h3><p>Revise cada página, regenere o que não gostar, veja a versão colorida de referência e monte o PDF no formato certo para imprimir ou subir no KDP.</p></div>
+    <div class="sec-k">Escolha um ponto de partida</div>
+    <div class="starts">
+      <button class="start" onclick="pickStart('colorir','Animais fofos em uma floresta encantada')"><span class="ic">✎</span><b>Colorir</b><span>Animais fofos em uma floresta encantada</span></button>
+      <button class="start" onclick="pickStart('ler-colorir','Uma raposinha que aprende a compartilhar')"><span class="ic">☾</span><b>Histórias infantis</b><span>Uma raposinha que aprende a compartilhar</span></button>
+      <button class="start" onclick="pickStart('educativo','Aprendendo números com animais')"><span class="ic">✦</span><b>Educativos</b><span>Aprendendo números com animais</span></button>
+      <button class="start" onclick="pickStart('bíblico','A história de Noé e a arca para crianças')"><span class="ic">♡</span><b>Bíblicos</b><span>A história de Noé e a arca para crianças</span></button>
+    </div>
+
+    <div class="create-box" id="createBox">
+      <textarea id="prompt" placeholder="Diga ao Pintalê o que criar... Ex.: um livro de colorir sobre animais da floresta."></textarea>
+      <div class="create-row">
+        <select id="kind">
+          <option value="colorir">Colorir</option>
+          <option value="ler-colorir">Ler e colorir</option>
+          <option value="história">História</option>
+          <option value="educativo">Educativo</option>
+          <option value="bíblico">Bíblico</option>
+        </select>
+        <select id="count"></select>
+        <select id="format">
+          <option value="A4">A4</option>
+          <option value="A5">A5</option>
+          <option value="KDP 8,5 × 11">KDP 8,5 × 11</option>
+        </select>
+        <span style="flex:1"></span>
+        <button class="btn" id="createBtn" onclick="createBook()">Criar livro ↑</button>
+        <span class="cost-hint" id="costHint"></span>
+      </div>
+    </div>
+
+    <div class="steps">
+      <h2>Uma ideia. Um livro inteiro.</h2>
+      <p>1. Conte sua ideia &nbsp;·&nbsp; 2. Revise as páginas &nbsp;·&nbsp; 3. Ilustre e exporte.</p>
+    </div>
+  </section>
+
+  <section id="view-books" class="hidden">
+    <div class="books-head"><h2>Meus livros</h2><button class="btn" onclick="go('home')">+ Novo livro</button></div>
+    <div class="books" id="booksGrid"></div>
+  </section>
+
+  <section id="view-plans" class="hidden">
+    <div class="kicker" style="margin-top:34px">Acesso ao Pintalê</div>
+    <h2 style="font-size:32px;font-weight:800;margin-bottom:8px">Escolha seu plano</h2>
+    <p style="color:var(--mut);margin-bottom:22px">Pagamento seguro pela Kiwify (Pix, cartão ou boleto). Os créditos entram na sua conta assim que o pagamento é confirmado.</p>
+    <div class="plans" id="plansGrid"></div>
+  </section>
+
+  <section id="view-studio" class="hidden">
+    <div class="kicker studio-k">Estúdio de edição</div>
+    <div class="studio-head">
+      <h2 id="studioTitle">Livro</h2>
+      <button class="btn ghost" onclick="go('books')">Biblioteca</button>
+      <button class="btn" onclick="exportPDF()">Exportar PDF / imprimir</button>
+    </div>
+    <div class="studio">
+      <aside class="pages">
+        <div class="ph">Páginas <button title="Adicionar página" onclick="addPage()">+</button></div>
+        <div id="pageList"></div>
+        <div class="pm">
+          <button onclick="movePage(-1)">↑</button>
+          <button onclick="movePage(1)">↓</button>
+          <button onclick="deletePage()">Excluir</button>
+        </div>
+        <div class="meta" id="bookMeta"></div>
+      </aside>
+      <div>
+        <div class="pageview" id="pageView"></div>
+        <div class="editor">
+          <h3>Editar página</h3>
+          <label>Título</label>
+          <input type="text" id="edTitle">
+          <label>Texto</label>
+          <textarea id="edText"></textarea>
+          <label>Descrição da ilustração</label>
+          <textarea id="edPrompt"></textarea>
+          <div class="ed-btns">
+            <button onclick="illustrateAll()">Gerar todas as ilustrações</button>
+            <button id="colorBtn" onclick="colorizePage()">Modelo colorido + desenho</button>
+            <button onclick="illustratePage()">✦ Gerar ilustração</button>
+            <button class="btn small" onclick="saveBook(true)">Salvar livro</button>
+          </div>
+          <div class="progress" id="prog"><i></i></div>
+          <div class="chat-box">
+            <label>Converse com o Pintalê</label>
+            <textarea id="chatText" placeholder="Ex.: deixe a história mais divertida ou simplifique a cena"></textarea>
+            <div class="ed-btns" style="margin-top:12px">
+              <button onclick="revisePage()">Revisar página com IA</button>
+              <button onclick="assistPrompt()">✦ Sugerir ideia (1 crédito)</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="precos">
-    <div class="wrap">
-      <h2>Preços simples, em reais</h2>
-      <p class="sub">Créditos não expiram. Gerar o roteiro custa 1 crédito; cada ilustração, 5. Um livro de 20 páginas sai por cerca de 106 créditos.</p>
-      <div class="plans">
-        <div class="plan">
-          <h3>Livro A4 avulso</h3>
-          <div class="price">R$ 19,90</div>
-          <ul>
-            <li><b>50 créditos</b> para gerar e ilustrar</li>
-            <li>Formatos A4 e A5</li>
-            <li>Ideal para o primeiro livro</li>
-          </ul>
-          <button class="btn teal" data-comprar="livro-a4">Comprar créditos</button>
-        </div>
-        <div class="plan hot">
-          <span class="tag">PARA QUEM PUBLICA NO KDP</span>
-          <h3>Editor KDP</h3>
-          <div class="price">R$ 49,90 <small>/mês</small></div>
-          <ul>
-            <li><b>140 créditos</b> todo mês</li>
-            <li>Formato KDP 8,5 × 11 liberado</li>
-            <li>Para montar catálogo e vender na Amazon</li>
-          </ul>
-          <button class="btn" data-comprar="editor-kdp">Assinar</button>
-        </div>
-      </div>
-      <p class="note" style="margin-top:14px">Pagamento seguro pela Kiwify (Pix, cartão ou boleto). Os créditos caem automaticamente na sua conta após a confirmação.</p>
-    </div>
-  </section>
-
-  <section id="estudio">
-    <div class="wrap">
-      <h2>Estúdio Pintale</h2>
-      <p class="sub">Entre na sua conta para criar. Seus livros e créditos ficam salvos aqui.</p>
-
-      <!-- Acesso -->
-      <div class="card" id="blocoAcesso">
-        <div class="grid2">
-          <form id="formLogin">
-            <h3>Entrar</h3>
-            <label for="loginEmail">E-mail</label>
-            <input id="loginEmail" type="email" required autocomplete="email">
-            <label for="loginSenha">Senha</label>
-            <input id="loginSenha" type="password" required autocomplete="current-password">
-            <div style="margin-top:16px"><button class="btn" type="submit">Entrar</button></div>
-          </form>
-          <form id="formCadastro">
-            <h3>Criar conta</h3>
-            <label for="cadEmail">E-mail</label>
-            <input id="cadEmail" type="email" required autocomplete="email">
-            <label for="cadSenha">Senha (8+ caracteres)</label>
-            <input id="cadSenha" type="password" required minlength="8" autocomplete="new-password">
-            <div style="margin-top:16px"><button class="btn teal" type="submit">Criar minha conta</button></div>
-          </form>
-        </div>
-        <div class="msg" id="msgAcesso"></div>
-      </div>
-
-      <!-- Criar livro -->
-      <div class="card hidden" id="blocoCriar" style="margin-top:18px">
-        <h3>Criar um livro novo</h3>
-        <form id="formCriar">
-          <label for="prompt">Ideia do livro</label>
-          <textarea id="prompt" required maxlength="4000" placeholder="Ex.: Nina, a coelhinha jardineira que planta flores e faz amigos na floresta"></textarea>
-          <div class="row">
-            <div>
-              <label for="kind">Tipo</label>
-              <select id="kind">
-                <option value="colorir">Colorir</option>
-                <option value="ler-colorir">Ler e colorir</option>
-                <option value="história">História</option>
-                <option value="educativo">Educativo</option>
-                <option value="bíblico">Bíblico</option>
-              </select>
-            </div>
-            <div>
-              <label for="format">Formato</label>
-              <select id="format">
-                <option value="A4">A4</option>
-                <option value="A5">A5</option>
-                <option value="KDP 8,5 × 11">KDP 8,5 × 11</option>
-              </select>
-            </div>
-            <div>
-              <label for="count">Páginas (4–20)</label>
-              <input id="count" type="number" min="4" max="20" value="8" required>
-            </div>
-          </div>
-          <p class="note" id="custoEstimado" style="margin-top:10px"></p>
-          <div class="row" style="margin-top:14px; align-items:center">
-            <button class="btn" type="submit" id="btnGerar">✨ Gerar roteiro e ilustrar</button>
-            <button class="btn ghost" type="button" id="btnAjudante">💡 Ajudante de ideias (1 crédito)</button>
-          </div>
-        </form>
-        <div class="progress" id="progresso"><i></i></div>
-        <div class="msg" id="msgCriar"></div>
-      </div>
-
-      <!-- Meus livros -->
-      <div class="card hidden" id="blocoLivros" style="margin-top:18px">
-        <div class="row" style="align-items:center">
-          <h3 style="flex:1">Meus livros</h3>
-          <button class="btn small ghost" id="btnRecarregar">Atualizar</button>
-          <button class="btn small teal" id="btnComprar2">Comprar créditos</button>
-        </div>
-        <div class="books" id="listaLivros"></div>
-        <p class="note hidden" id="semLivros">Nenhum livro ainda. Crie o primeiro acima. 👆</p>
-      </div>
-
-      <!-- Livro aberto -->
-      <div class="card hidden" id="blocoLivro" style="margin-top:18px">
-        <div class="row" style="align-items:center">
-          <h3 style="flex:1" id="livroTitulo">Livro</h3>
-          <button class="btn small ghost" id="btnPdf">🖨️ Montar PDF</button>
-          <button class="btn small ghost" id="btnFecharLivro">Fechar</button>
-        </div>
-        <p class="note" id="livroMeta"></p>
-        <div class="pages" id="listaPaginas"></div>
-        <div class="msg" id="msgLivro"></div>
-      </div>
+  <section id="view-admin" class="hidden">
+    <h2 style="font-size:30px;font-weight:800;margin:34px 0 8px">Painel administrativo</h2>
+    <p style="color:var(--mut);margin-bottom:18px">Acesso exclusivo ao administrador. Créditos e usuários são consultados no servidor.</p>
+    <div class="editor" style="margin-top:0">
+      <div class="ed-btns" style="margin-top:0"><button onclick="loadAdmin()">Atualizar dados</button></div>
+      <div id="adminOut" style="margin-top:16px"></div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p><b>Pintale</b> — livros de colorir criados com IA, em português, para imprimir e para o Amazon KDP.</p>
-    <p style="margin-top:6px">Ao publicar no KDP, declare o uso de IA no cadastro do livro (a Amazon exige) e evite personagens protegidos por direitos autorais.</p>
-  </div>
+  <div class="wrap"><span>Pintalê © 2026 · Criação independente · IA OpenAI</span><span class="hidden" id="exitDemoWrap">· <a href="#" onclick="exitDemo();return false"><b>Sair da demonstração</b></a></span></div>
 </footer>
+
+<div class="modal-bg" id="loginModal">
+  <div class="modal">
+    <button class="x" onclick="closeLogin()">×</button>
+    <h3>Entrar no Pintalê</h3>
+    <p>Crie sua conta ou acesse seus livros.</p>
+    <input type="email" id="liEmail" placeholder="E-mail" autocomplete="email">
+    <input type="password" id="liPass" placeholder="Senha (mínimo 8 caracteres)" autocomplete="current-password">
+    <div class="row">
+      <button class="btn" style="flex:1;justify-content:center" onclick="doLogin()">Entrar</button>
+      <button class="btn ghost" style="flex:1;justify-content:center" onclick="doSignup()">Criar conta</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const API = "https://isegbtdpxsuuwtsyeaaw.supabase.co/functions/v1/pintale";
-const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzZWdidGRweHN1dXd0c3llYWF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MzYyNTksImV4cCI6MjExMTMxMjI1OX0.ROwxQx_p9PNXDg8FK3uJ9smYJt6q8srsYI_zvT_tzRI";
-const $ = (s) => document.querySelector(s);
-let sessao = null;
-try { sessao = JSON.parse(localStorage.getItem("pintale_sessao") || "null"); } catch(e) { sessao = null; }
-let livroAtual = null;
+const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzZWdidGRweHN1dXd0c3llYWF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQxOTgzMjYsImV4cCI6MjA3OTc3NDMyNn0.1C9WvVdENRiHFdcKqPgW6zJgxQNV8zHEmuBPaZRqhMU";
+let session = JSON.parse(localStorage.getItem("pintale_session") || "null");
+let me = null, offers = [], book = null, pageIdx = 0, demo = false;
 
-function salvarSessao(){ if (sessao) localStorage.setItem("pintale_sessao", JSON.stringify(sessao)); else localStorage.removeItem("pintale_sessao"); }
-function msg(el, texto, tipo){ const m = $(el); m.textContent = texto; m.className = "msg " + (tipo || "info"); if (!texto) m.className = "msg"; }
+const $ = id => document.getElementById(id);
+const countSel = $("count");
+for (let i = 4; i <= 20; i++) { const o = document.createElement("option"); o.value = i; o.textContent = i; if (i === 6) o.selected = true; countSel.appendChild(o); }
 
-async function api(action, body = {}, retry = true){
+function toast(msg, err) {
+  const t = $("toast"); t.textContent = msg; t.className = "toast show" + (err ? " err" : "");
+  setTimeout(() => t.className = "toast", 4200);
+}
+async function api(body, auth = true) {
   const headers = { "Content-Type": "application/json", "apikey": ANON };
-  if (sessao?.access_token) headers["Authorization"] = "Bearer " + sessao.access_token;
-  const r = await fetch(API, { method: "POST", headers, body: JSON.stringify({ action, ...body }) });
-  let j = {};
-  try { j = await r.json(); } catch(e) {}
-  if (r.status === 401 && retry && sessao?.refresh_token && action !== "refresh_session"){
-    const rr = await api("refresh_session", { refresh_token: sessao.refresh_token }, false);
-    if (rr.access_token){ sessao = { ...sessao, access_token: rr.access_token, refresh_token: rr.refresh_token }; salvarSessao(); return api(action, body, false); }
-    sair();
+  if (auth && session) headers["Authorization"] = "Bearer " + session.access_token;
+  let r = await fetch(API, { method: "POST", headers, body: JSON.stringify(body) });
+  if (r.status === 401 && session && body.action !== "login") {
+    const rr = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json", "apikey": ANON }, body: JSON.stringify({ action: "refresh_session", refresh_token: session.refresh_token }) });
+    const jj = await rr.json().catch(() => ({}));
+    if (jj.session) { session = jj.session; localStorage.setItem("pintale_session", JSON.stringify(session)); return api(body, auth); }
+    logout();
   }
+  const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || ("Erro " + r.status));
   return j;
 }
+function setSession(s) { session = s; if (s) localStorage.setItem("pintale_session", JSON.stringify(s)); else localStorage.removeItem("pintale_session"); }
+function logout() { setSession(null); me = null; renderAuth(); go("home"); }
 
-async function atualizarCreditos(){
-  if (!sessao) return;
+function go(view) {
+  ["home","books","plans","studio","admin"].forEach(v => $("view-" + v).classList.toggle("hidden", v !== view));
+  if (view === "books") loadBooks();
+  if (view === "plans") renderPlans();
+  window.scrollTo({ top: 0 });
+}
+function focusCreate() { go("home"); $("prompt").focus(); }
+function pickStart(kind, text) { $("kind").value = kind; $("prompt").value = text; updateCost(); $("prompt").focus(); }
+
+function renderAuth() {
+  const b = $("authBtn");
+  if (demo) { b.textContent = "Sair da demonstração"; $("demoBanner").classList.remove("hidden"); $("exitDemoWrap").classList.remove("hidden"); }
+  else { $("demoBanner").classList.add("hidden"); $("exitDemoWrap").classList.add("hidden"); b.textContent = session ? "Sair" : "Acesso demo"; }
+  $("creditsChip").classList.toggle("hidden", !(session && me && !demo));
+  if (me) $("creditsChip").textContent = me.credits + " créditos";
+  $("navAdmin").classList.toggle("hidden", !(me && me.admin));
+}
+function onAuthBtn() {
+  if (demo) return exitDemo();
+  if (session) return logout();
+  enterDemo();
+}
+function openLogin() { $("loginModal").classList.add("open"); }
+function closeLogin() { $("loginModal").classList.remove("open"); }
+async function doLogin() {
   try {
-    const me = await api("me");
-    $("#creditosValor").textContent = me.credits;
-    $("#chipCreditos").classList.remove("hidden");
-    $("#btnSair").classList.remove("hidden");
-    return me.credits;
-  } catch(e) { return null; }
+    const j = await api({ action: "login", email: $("liEmail").value.trim(), password: $("liPass").value }, false);
+    if (!j.session) return toast("Confirme seu e-mail para entrar.", true);
+    setSession(j.session); closeLogin(); await refreshMe(); toast("Bem-vindo ao Pintalê!");
+  } catch (e) { toast(e.message, true); }
+}
+async function doSignup() {
+  try {
+    const j = await api({ action: "signup", email: $("liEmail").value.trim(), password: $("liPass").value }, false);
+    if (j.session) { setSession(j.session); closeLogin(); await refreshMe(); toast("Conta criada. Bem-vindo!"); }
+    else toast("Conta criada! Confirme pelo e-mail que enviamos para entrar.");
+  } catch (e) { toast(e.message, true); }
+}
+async function refreshMe() {
+  if (!session) return;
+  try { me = await api({ action: "me" }); } catch (e) { me = null; }
+  renderAuth();
 }
 
-function mostrarEstudio(logado){
-  $("#blocoAcesso").classList.toggle("hidden", logado);
-  $("#blocoCriar").classList.toggle("hidden", !logado);
-  $("#blocoLivros").classList.toggle("hidden", !logado);
-  if (!logado){ $("#chipCreditos").classList.add("hidden"); $("#btnSair").classList.add("hidden"); $("#blocoLivro").classList.add("hidden"); }
+function foxSVG(colored) {
+  const fill = colored ? "#F08A2E" : "none", belly = colored ? "#FBE3B0" : "none";
+  return `<svg viewBox="0 0 200 130" style="max-width:300px;width:80%"><g transform="translate(13,8) scale(0.87)"><path d="M40 30 L66 8 L86 28 L114 8 L134 30 C128 74 112 92 100 92 C88 92 72 74 40 30Z" fill="${fill}" stroke="#191919" stroke-width="4" stroke-linejoin="round"/><path d="M53 38 C58 66 78 84 100 84 C122 84 142 66 147 38 C136 62 120 70 100 70 C80 70 64 62 53 38Z" fill="${belly}"/><circle cx="82" cy="52" r="4" fill="#191919"/><circle cx="118" cy="52" r="4" fill="#191919"/><path d="M92 66 L108 66 L100 75Z" fill="#191919"/></g><path d="M20 112 C60 100 140 124 180 112" fill="none" stroke="#191919" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+}
+function demoBook() {
+  const titles = ["Um novo começo","Uma descoberta","O encontro","Uma surpresa","Uma aventura","Novos amigos"];
+  const pages = [{ title: "Animais fofos na floresta encantada", prompt: "Capa ilustrada do livro", demoCover: true }];
+  titles.forEach((t, i) => pages.push({ title: t, text: "", prompt: "Ilustração " + (i + 1) + ": Animais fofos na floresta encantada", demoPage: i }));
+  return { id: "demo", title: "Animais fofos na floresta encantada", kind: "colorir", format: "A4", pages };
+}
+function enterDemo() {
+  demo = true; book = demoBook(); pageIdx = 0; renderAuth(); openBookView(); toast("Você entrou na demonstração: explore à vontade, nada consome créditos.");
+}
+function exitDemo() { demo = false; book = null; renderAuth(); go("home"); }
+
+function updateCost() {
+  const n = parseInt($("count").value, 10);
+  $("costHint").textContent = "Custo deste livro: " + (1 + (n + 1) * 5) + " créditos (roteiro 1 + " + (n + 1) + " ilustrações × 5, incluindo a capa).";
+}
+$("count").addEventListener("change", updateCost); updateCost();
+
+async function createBook() {
+  if (demo) { book = demoBook(); pageIdx = 0; openBookView(); toast("Na demonstração, o livro de exemplo foi aberto."); return; }
+  if (!session) return openLogin();
+  const prompt = $("prompt").value.trim();
+  if (prompt.length < 3) return toast("Conte sua ideia para o Pintalê criar o livro.", true);
+  const btn = $("createBtn"); btn.disabled = true; btn.textContent = "Criando...";
+  try {
+    const j = await api({ action: "generate", prompt, kind: $("kind").value, format: $("format").value, count: parseInt($("count").value, 10) });
+    book = j.book; pageIdx = 0; await refreshMe();
+    openBookView();
+    toast("Roteiro pronto! Gerando as ilustrações...");
+    await illustrateAll(true);
+  } catch (e) { toast(e.message, true); }
+  btn.disabled = false; btn.textContent = "Criar livro ↑";
 }
 
-function sair(){ sessao = null; livroAtual = null; salvarSessao(); mostrarEstudio(false); }
-$("#btnSair").addEventListener("click", sair);
-
-async function entrarComSessao(j){
-  if (!j.session) { msg("#msgAcesso", "Confira seu e-mail para confirmar a conta e depois entre.", "info"); return; }
-  sessao = { access_token: j.session.access_token, refresh_token: j.session.refresh_token, user: j.session.user };
-  salvarSessao(); mostrarEstudio(true); await atualizarCreditos(); await carregarLivros();
-  msg("#msgAcesso", "", "");
+async function loadBooks() {
+  const grid = $("booksGrid");
+  if (demo) {
+    grid.innerHTML = "";
+    grid.appendChild(bookCard({ id: "demo", title: "Animais fofos na floresta encantada", kind: "colorir", format: "A4", pageCount: 7 }));
+    return;
+  }
+  if (!session) { grid.innerHTML = '<p style="color:var(--mut)">Entre na sua conta para ver seus livros — ou toque em "Acesso demo" para explorar.</p>'; return; }
+  grid.innerHTML = '<p style="color:var(--mut)">Carregando...</p>';
+  try {
+    const j = await api({ action: "list", summary: true });
+    grid.innerHTML = "";
+    if (!j.books.length) grid.innerHTML = '<p style="color:var(--mut)">Nenhum livro ainda. Crie o primeiro!</p>';
+    j.books.forEach(b => grid.appendChild(bookCard(b)));
+  } catch (e) { grid.innerHTML = '<p style="color:var(--mut)">' + e.message + "</p>"; }
+}
+function bookCard(b) {
+  const d = document.createElement("div"); d.className = "book";
+  d.innerHTML = `<div class="bt"></div><div class="bm">${b.pageCount} páginas · ${b.kind} · ${b.format}</div><div class="ba"><button class="btn small">Abrir</button><button class="btn ghost small">Excluir</button></div>`;
+  d.querySelector(".bt").textContent = b.title;
+  d.querySelectorAll("button")[0].onclick = () => openBook(b.id);
+  d.querySelectorAll("button")[1].onclick = async () => {
+    if (demo) return toast("Na demonstração nada é excluído.");
+    if (!confirm("Excluir este livro?")) return;
+    try { await api({ action: "delete", id: b.id }); loadBooks(); } catch (e) { toast(e.message, true); }
+  };
+  return d;
+}
+async function openBook(id) {
+  if (demo || id === "demo") { book = demoBook(); pageIdx = 0; openBookView(); return; }
+  try { const j = await api({ action: "get_book", id }); book = j.book; pageIdx = 0; openBookView(); }
+  catch (e) { toast(e.message, true); }
 }
 
-$("#formLogin").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  try { const j = await api("login", { email: $("#loginEmail").value.trim(), password: $("#loginSenha").value }); await entrarComSessao(j); }
-  catch(err){ msg("#msgAcesso", err.message, "err"); }
-});
-$("#formCadastro").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  try { const j = await api("signup", { email: $("#cadEmail").value.trim(), password: $("#cadSenha").value }); await entrarComSessao(j); }
-  catch(err){ msg("#msgAcesso", err.message, "err"); }
-});
-
-function custo(){ const n = Number($("#count").value || 0); return 1 + (n + 1) * 5; }
-function atualizarCusto(){ $("#custoEstimado").textContent = "Custo estimado: " + custo() + " créditos (roteiro 1 + " + (Number($("#count").value||0)+1) + " ilustrações × 5, incluindo a capa)."; }
-$("#count").addEventListener("input", atualizarCusto); atualizarCusto();
-
-$("#btnAjudante").addEventListener("click", async () => {
-  const brief = $("#prompt").value.trim();
-  if (brief.length < 3){ msg("#msgCriar", "Escreva um rascunho da ideia primeiro — o ajudante melhora o que você escreveu.", "info"); return; }
-  try {
-    const j = await api("assist_prompt", { brief, scope: "book", kind: $("#kind").value });
-    if (j.prompt) $("#prompt").value = j.prompt;
-    else if (j.suggestion) $("#prompt").value = j.suggestion;
-    else if (j.text) $("#prompt").value = j.text;
-    await atualizarCreditos();
-    msg("#msgCriar", "Ideia aprimorada. Ajuste se quiser e clique em gerar.", "ok");
-  } catch(err){ msg("#msgCriar", err.message, "err"); }
-});
-
-$("#formCriar").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const btn = $("#btnGerar"); btn.disabled = true;
-  const bar = $("#progresso"); bar.style.display = "block"; const fill = bar.querySelector("i");
-  const setP = (p, t) => { fill.style.width = p + "%"; if (t) msg("#msgCriar", t, "info"); };
-  try {
-    setP(8, "Escrevendo o roteiro…");
-    const j = await api("generate", { prompt: $("#prompt").value.trim(), kind: $("#kind").value, format: $("#format").value, count: Number($("#count").value) });
-    const livro = j.book; const total = livro.pages.length;
-    for (let i = 0; i < total; i++){
-      setP(8 + Math.round((i / total) * 88), "Ilustrando página " + (i + 1) + " de " + total + "…");
-      await api("illustrate", { id: livro.id, index: i, onlyMissing: true });
-    }
-    setP(100, "Livro pronto! 🎉");
-    msg("#msgCriar", "Livro “" + livro.title + "” criado e ilustrado.", "ok");
-    await atualizarCreditos(); await carregarLivros(); await abrirLivro(livro.id);
-  } catch(err){ msg("#msgCriar", err.message, "err"); }
-  btn.disabled = false; setTimeout(() => { bar.style.display = "none"; fill.style.width = "0"; }, 1200);
-});
-
-async function carregarLivros(){
-  const box = $("#listaLivros"); box.innerHTML = "";
-  try {
-    const j = await api("list", { summary: true });
-    $("#semLivros").classList.toggle("hidden", j.books.length > 0);
-    for (const b of j.books){
-      const d = document.createElement("div"); d.className = "book";
-      d.innerHTML = "<div class='meta'><b></b><span></span></div>";
-      d.querySelector("b").textContent = b.title;
-      d.querySelector("span").textContent = b.kind + " · " + b.format + " · " + b.pageCount + " páginas";
-      d.addEventListener("click", () => abrirLivro(b.id));
-      box.appendChild(d);
-    }
-  } catch(err){ msg("#msgCriar", err.message, "err"); }
+function openBookView() { go("studio"); renderStudio(); }
+function cur() { return book.pages[pageIdx]; }
+function renderStudio() {
+  $("studioTitle").textContent = book.title;
+  $("bookMeta").textContent = book.format + " · " + book.pages.length + " páginas";
+  const list = $("pageList"); list.innerHTML = "";
+  book.pages.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.className = "pg" + (i === pageIdx ? " on" : "");
+    b.textContent = i === 0 ? "Capa · " + p.title : i + " · " + p.title;
+    b.onclick = () => { syncEditor(); pageIdx = i; renderStudio(); };
+    list.appendChild(b);
+  });
+  const p = cur(), v = $("pageView");
+  let inner = "<h3>" + escapeHtml(p.title || "") + "</h3>";
+  if (p.demoCover) inner += foxSVG(true);
+  else if (typeof p.demoPage === "number") inner += (p.demoPage % 2 === 0 ? '<div style="display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;justify-content:center">' + foxSVG(true) + foxSVG(false) + '</div><div style="display:flex;gap:150px;color:#8a8a7a;font-size:13px"><span>Modelo</span><span>Para colorir</span></div>' : foxSVG(false));
+  else if (p.colorUrl && p.imageUrl) inner += '<div style="display:flex;gap:22px;flex-wrap:wrap;justify-content:center"><img src="' + p.colorUrl + '" alt="Modelo colorido"><img src="' + p.imageUrl + '" alt="Desenho para colorir"></div>';
+  else if (p.imageUrl) inner += '<img src="' + p.imageUrl + '" alt="Ilustração da página">';
+  else inner += '<div class="empty">Esta página ainda não tem ilustração.<br>Toque em "Gerar ilustração".</div>';
+  if (p.text) inner += '<p style="color:#333;font-size:17px;text-align:center;max-width:420px;margin-top:18px">' + escapeHtml(p.text) + "</p>";
+  inner += '<div class="pnum">' + (pageIdx === 0 ? "" : pageIdx) + "</div>";
+  v.innerHTML = inner;
+  $("edTitle").value = p.title || ""; $("edText").value = p.text || ""; $("edPrompt").value = p.prompt || "";
+  $("colorBtn").style.display = (book.kind === "colorir" && pageIdx >= 1) ? "" : "none";
 }
-$("#btnRecarregar").addEventListener("click", carregarLivros);
-
-async function abrirLivro(id){
-  try {
-    const j = await api("get_book", { id });
-    livroAtual = j.book;
-    $("#livroTitulo").textContent = livroAtual.title;
-    $("#livroMeta").textContent = livroAtual.kind + " · " + livroAtual.format + " · " + livroAtual.pages.length + " páginas (capa + " + (livroAtual.pages.length - 1) + ")";
-    const box = $("#listaPaginas"); box.innerHTML = "";
-    livroAtual.pages.forEach((p, i) => {
-      const d = document.createElement("div"); d.className = "page";
-      const titulo = i === 0 ? "Capa" : ("Página " + i);
-      let html = "";
-      if (p.imageUrl) html += "<img alt='' src='" + p.imageUrl + "'>";
-      html += "<div class='pmeta'><b>" + titulo + " — " + (p.title || "") + "</b></div><div class='acts'>";
-      html += "<button class='mini' data-acao='ilustrar' data-i='" + i + "'>🔄 Ilustrar de novo (5)</button>";
-      if (p.imageUrl) html += "<a class='mini' href='" + p.imageUrl + "' target='_blank' rel='noopener'>⬇️ Baixar</a>";
-      if (livroAtual.kind === "colorir" && i > 0 && p.imageUrl) html += "<button class='mini' data-acao='colorir' data-i='" + i + "'>🎨 Versão colorida</button>";
-      html += "<button class='mini' data-acao='revisar' data-i='" + i + "'>✏️ Revisar texto (1)</button>";
-      html += "</div>";
-      if (p.colorUrl) html += "<img alt='Versão colorida' src='" + p.colorUrl + "'>";
-      d.innerHTML = html;
-      box.appendChild(d);
-    });
-    $("#blocoLivro").classList.remove("hidden");
-    $("#blocoLivro").scrollIntoView({ behavior: "smooth" });
-  } catch(err){ msg("#msgLivro", err.message, "err"); }
+function escapeHtml(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+function syncEditor() {
+  if (!book) return; const p = cur();
+  p.title = $("edTitle").value; p.text = $("edText").value; p.prompt = $("edPrompt").value;
+  if (pageIdx === 0) { book.title = p.title; $("studioTitle").textContent = book.title; }
 }
-$("#btnFecharLivro").addEventListener("click", () => { $("#blocoLivro").classList.add("hidden"); livroAtual = null; });
-
-$("#listaPaginas").addEventListener("click", async (e) => {
-  const b = e.target.closest("[data-acao]"); if (!b || !livroAtual) return;
-  const i = Number(b.dataset.i), acao = b.dataset.acao;
-  b.disabled = true;
+async function saveBook(notify) {
+  syncEditor();
+  if (demo) { renderStudio(); if (notify) toast("Na demonstração, o livro fica só neste aparelho."); return; }
+  try { const j = await api({ action: "save", book }); book = j.book || book; renderStudio(); if (notify) toast("Livro salvo!"); }
+  catch (e) { toast(e.message, true); }
+}
+function addPage() {
+  syncEditor();
+  book.pages.push({ title: "Nova página", text: "", prompt: "" });
+  pageIdx = book.pages.length - 1; saveBook(false); renderStudio();
+}
+function deletePage() {
+  if (book.pages.length <= 1) return toast("O livro precisa de ao menos a capa.", true);
+  book.pages.splice(pageIdx, 1); pageIdx = Math.max(0, pageIdx - 1); saveBook(false); renderStudio();
+}
+function movePage(dir) {
+  const to = pageIdx + dir;
+  if (to < 0 || to >= book.pages.length) return;
+  syncEditor();
+  const [p] = book.pages.splice(pageIdx, 1); book.pages.splice(to, 0, p); pageIdx = to; saveBook(false); renderStudio();
+}
+function setProgress(done, total) {
+  const bar = $("prog");
+  if (!total) { bar.style.display = "none"; return; }
+  bar.style.display = "block"; bar.querySelector("i").style.width = Math.round(done / total * 100) + "%";
+}
+async function illustrateOne(i) {
+  const j = await api({ action: "illustrate", id: book.id, index: i });
+  if (j.book) book = j.book;
+}
+async function illustratePage() {
+  if (demo) return toast("Na demonstração as ilustrações já vêm prontas.");
+  try { toast("Gerando ilustração (5 créditos)..."); await illustrateOne(pageIdx); await refreshMe(); renderStudio(); toast("Ilustração pronta!"); }
+  catch (e) { toast(e.message, true); }
+}
+async function illustrateAll(silent) {
+  if (demo) { if (!silent) toast("Na demonstração as ilustrações já vêm prontas."); return; }
+  const missing = [];
+  book.pages.forEach((p, i) => { if (!p.imagePath) missing.push(i); });
+  if (!missing.length) { if (!silent) toast("Todas as páginas já têm ilustração."); return; }
+  let done = 0; setProgress(0, missing.length);
   try {
-    if (acao === "ilustrar") await api("illustrate", { id: livroAtual.id, index: i });
-    if (acao === "colorir") await api("colorize", { id: livroAtual.id, index: i });
-    if (acao === "revisar"){
-      const inst = prompt("O que mudar nesta página? (título, texto ou descrição do desenho)");
-      if (!inst){ b.disabled = false; return; }
-      await api("revise", { id: livroAtual.id, index: i, instruction: inst });
-    }
-    await atualizarCreditos(); await abrirLivro(livroAtual.id);
-    msg("#msgLivro", "Página atualizada.", "ok");
-  } catch(err){ msg("#msgLivro", err.message, "err"); }
-  b.disabled = false;
-});
-
-$("#btnPdf").addEventListener("click", () => {
-  if (!livroAtual) return;
+    for (const i of missing) { await illustrateOne(i); done++; setProgress(done, missing.length); }
+    await refreshMe(); renderStudio(); toast("Ilustrações prontas!");
+  } catch (e) { toast(e.message, true); }
+  setProgress(0, 0);
+}
+async function colorizePage() {
+  if (demo) return toast("Na demonstração o modelo colorido já aparece ao lado do desenho.");
+  try { const j = await api({ action: "colorize", id: book.id, index: pageIdx }); if (j.book) book = j.book; renderStudio(); toast("Modelo colorido gerado!"); }
+  catch (e) { toast(e.message, true); }
+}
+async function revisePage() {
+  const instruction = $("chatText").value.trim();
+  if (!instruction) return toast("Escreva o que você quer mudar nesta página.", true);
+  if (demo) return toast("Na demonstração a revisão é só uma simulação.");
+  try {
+    const j = await api({ action: "revise", id: book.id, index: pageIdx, instruction });
+    if (j.book) book = j.book;
+    $("chatText").value = ""; await refreshMe(); renderStudio(); toast("Página revisada!");
+  } catch (e) { toast(e.message, true); }
+}
+async function assistPrompt() {
+  if (demo) return toast("Na demonstração não gastamos créditos.");
+  const brief = $("chatText").value.trim() || cur().prompt || book.title;
+  try {
+    const j = await api({ action: "assist_prompt", brief, scope: "page", id: book.id, index: pageIdx, kind: book.kind });
+    const s = j.prompt || j.suggestion || j.text || "";
+    if (s) { $("edPrompt").value = s; syncEditor(); toast("Ideia aplicada à descrição da ilustração."); }
+    await refreshMe();
+  } catch (e) { toast(e.message, true); }
+}
+function exportPDF() {
+  const size = book.format === "A4" ? "210mm 297mm" : book.format === "A5" ? "148mm 210mm" : "215.9mm 279.4mm";
   const w = window.open("", "_blank");
-  const kdp = livroAtual.format.includes("KDP");
-  const wmm = kdp ? "215.9mm" : "210mm", hmm = kdp ? "279.4mm" : "297mm";
-  const imgs = livroAtual.pages.filter(p => p.imageUrl).map(p => "<div class='pg'><img src='" + p.imageUrl + "'></div>").join("");
-  w.document.write("<!DOCTYPE html><html><head><title>" + livroAtual.title + "</title><style>@page{size:" + wmm + " " + hmm + ";margin:0}body{margin:0}.pg{width:" + wmm + ";height:" + hmm + ";page-break-after:always;display:flex;align-items:center;justify-content:center}.pg img{width:100%;height:100%;object-fit:contain}</style></head><body>" + imgs + "<script>window.onload=()=>setTimeout(()=>window.print(),600)<\/script></body></html>");
+  let pages = "";
+  book.pages.forEach(p => {
+    let img = "";
+    if (p.demoCover) img = foxSVG(true);
+    else if (typeof p.demoPage === "number") img = foxSVG(false);
+    else if (p.imageUrl) img = '<img src="' + p.imageUrl + '">';
+    pages += '<div class="pg"><h3>' + escapeHtml(p.title || "") + "</h3>" + img + (p.text ? "<p>" + escapeHtml(p.text) + "</p>" : "") + "</div>";
+  });
+  w.document.write("<!DOCTYPE html><html><head><meta charset='utf-8'><title>" + escapeHtml(book.title) + "</title><style>@page{size:" + size + ";margin:12mm}body{font-family:Georgia,serif}.pg{page-break-after:always;text-align:center}img{max-width:100%;max-height:235mm}h3{font-size:24px}</style></head><body>" + pages + "<script>onload=()=>setTimeout(()=>print(),600)<\/script></body></html>");
   w.document.close();
-});
-
-async function comprar(offer){
-  if (!sessao){ document.getElementById("estudio").scrollIntoView({ behavior: "smooth" }); msg("#msgAcesso", "Entre ou crie sua conta primeiro — os créditos caem nela automaticamente.", "info"); return; }
-  try { const j = await api("kiwify_checkout", { offer }); if (j.url) window.open(j.url, "_blank"); }
-  catch(err){ alert(err.message); }
 }
-document.querySelectorAll("[data-comprar]").forEach(b => b.addEventListener("click", () => comprar(b.dataset.comprar)));
-$("#btnComprar2").addEventListener("click", () => comprar("livro-a4"));
 
-(async () => {
-  if (sessao){ mostrarEstudio(true); const c = await atualizarCreditos(); if (c === null){ sair(); } else { await carregarLivros(); } }
+function renderPlans() {
+  const grid = $("plansGrid"); grid.innerHTML = "";
+  if (!offers.length) { grid.innerHTML = '<p style="color:var(--mut)">Planos indisponíveis no momento.</p>'; return; }
+  offers.forEach(o => {
+    const d = document.createElement("div"); d.className = "plan";
+    d.innerHTML = `<div class="pk">${o.recurring ? "Assinatura mensal" : "Avulso"}</div><div class="price">R$ ${o.price.toFixed(2).replace(".", ",")}</div><div class="pd">${o.name} · ${o.credits} créditos${o.recurring ? " por mês" : ""}</div>`;
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Comprar";
+    b.onclick = () => buyOffer(o.id);
+    d.appendChild(b); grid.appendChild(d);
+  });
+}
+async function buyOffer(id) {
+  if (demo) return toast("Na demonstração nenhuma cobrança é feita.");
+  if (!session) return openLogin();
+  try { const j = await api({ action: "kiwify_checkout", offer: id }); if (j.url) window.open(j.url, "_blank"); }
+  catch (e) { toast(e.message, true); }
+}
+
+async function loadAdmin() {
   try {
-    const cfg = await (await fetch(API, { method: "POST", headers: { "Content-Type": "application/json", "apikey": ANON }, body: JSON.stringify({ action: "config" }) })).json();
-    if (cfg && cfg.aiAvailable === false) msg("#msgAcesso", "A geração com IA está em configuração no momento.", "info");
-  } catch(e) {}
+    const j = await api({ action: "admin" });
+    $("adminOut").innerHTML = "<pre style='white-space:pre-wrap;color:var(--mut);font-size:13.5px'>" + escapeHtml(JSON.stringify(j, null, 2)) + "</pre>";
+  } catch (e) { toast(e.message, true); }
+}
+
+(async function init() {
+  try { const c = await api({ action: "config" }, false); offers = c.kiwifyOffers || []; if (c.aiAvailable === false) toast("A IA está indisponível no momento.", true); }
+  catch (e) { /* segue sem ofertas */ }
+  await refreshMe(); renderAuth();
 })();
 </script>
 </body>
